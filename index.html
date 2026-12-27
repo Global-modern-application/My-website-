@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMA | Global Modern Application</title>
+<style>
+:root{--navy:#020d25;--blue:#087cff;--cyan:#10c9f5;--white:#f5f8ff;--muted:#c2d2ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--white);font-family:Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
+header{min-height:96px;padding:15px 3%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #123e70;background:#020b20}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{font-size:48px;font-weight:900;letter-spacing:-5px;font-style:italic;background:linear-gradient(130deg,#14e5fa,#087cff);color:transparent;background-clip:text}
+.brand-name{border-left:2px solid var(--cyan);padding-left:17px;font-size:13px;font-weight:bold;line-height:1.6}
+.brand-name span{color:var(--cyan)}
+nav{display:flex;gap:27px;align-items:center}nav a{font-size:14px;font-weight:bold}nav a:hover{color:var(--cyan)}
+.languages{display:flex;gap:12px;align-items:center}.languages button{background:transparent;color:white;border:0;font-weight:bold;padding:7px}.languages button.active{color:var(--cyan)}
+.hero{min-height:335px;padding:45px 4%;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 45%,#075bbd 0%,#05295b 27%,transparent 53%),linear-gradient(110deg,#020d25,#041a3b)}
+.hero:after{content:"";position:absolute;width:470px;height:470px;right:9%;top:-65px;border-radius:50%;border:2px solid #10baff;box-shadow:0 0 35px #087cff,inset 0 0 45px #087cff;background:repeating-linear-gradient(25deg,transparent 0 30px,#148cff35 31px 32px),repeating-linear-gradient(110deg,transparent 0 35px,#148cff35 36px 37px),radial-gradient(circle at 35% 30%,#178bdf,#041b4b 70%);opacity:.85}
+.hero:before{content:"";position:absolute;width:560px;height:150px;right:6%;top:105px;border:2px solid #00caff;border-radius:50%;transform:rotate(-15deg);box-shadow:0 0 20px #087cff;z-index:1}
+.hero-content{max-width:650px;position:relative;z-index:2}
+.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(38px,5vw,68px);line-height:1.05;margin:12px 0}h1 span{color:#0aa9f6}
+.hero p{max-width:620px;color:#e1eaff;font-size:17px}
+.actions{display:flex;gap:18px;margin-top:22px}
+.btn{display:inline-block;padding:12px 25px;border-radius:30px;font-weight:bold;border:1px solid var(--cyan)}
+.btn.primary{background:#0ba9ef;color:#00152e}.btn:hover{box-shadow:0 0 18px #078cff}
+.section{padding:20px 3%}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-heading h2{font-size:21px}.section-heading h2:after{content:"";display:inline-block;width:45px;height:2px;background:var(--cyan);margin:0 14px 5px}
+.services{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
+.service{min-height:105px;padding:17px;border:1px solid #0876c8;border-radius:10px;background:linear-gradient(140deg,#071f43,#03132d);display:flex;align-items:center;gap:15px}
+.service .icon{font-size:32px;color:var(--cyan)}.service h3{font-size:15px;margin-bottom:5px}.service p{font-size:12px;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(100deg,#062450,#020d25);padding:28px 3%}
+.building{min-height:220px;border-radius:8px;background:linear-gradient(0deg,#03132caa,#03132c22),repeating-linear-gradient(90deg,#17416a 0 2px,transparent 3px 45px),repeating-linear-gradient(0deg,#17416a 0 2px,transparent 3px 38px),linear-gradient(120deg,#103b6b,#020b20);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 50px #078cff55}
+.building strong{font-size:45px;color:#10c9f5;text-shadow:0 0 25px #078cff}
+.about-copy h2{font-size:25px;margin-bottom:8px}.about-copy p{font-size:14px;color:var(--muted);margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center}.stat{border-left:1px solid #1763a2;padding:10px}.stat strong{display:block;font-size:30px;color:var(--cyan)}.stat span{font-size:13px}
+.cta{padding:24px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(90deg,#073e82,#03142e);border-top:1px solid var(--cyan)}
+.cta h2{font-size:21px}.cta p{color:var(--muted);font-size:14px}
+footer{padding:25px 4%;text-align:center;color:#8da9cb;font-size:13px}
+[dir="rtl"]{text-align:right}[dir="rtl"] .brand-name{border-left:0;border-right:2px solid var(--cyan);padding:0 17px 0 0}
+[dir="rtl"] .about{direction:rtl}[dir="rtl"] .stat{border-left:0;border-right:1px solid #1763a2}
+@media(max-width:1050px){nav{gap:12px}.services{grid-template-columns:repeat(3,1fr)}.about{grid-template-columns:1fr 1fr}.stats{grid-column:1/-1}}
+@media(max-width:700px){header{flex-wrap:wrap}nav{order:3;width:100%;overflow-x:auto;padding:10px 0}.brand-name{font-size:10px}.logo{font-size:38px}.hero{min-height:390px}.hero:after{right:-200px;opacity:.4}.hero:before{right:-170px;opacity:.4}.services{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.stats{grid-column:auto}.cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.services{grid-template-columns:1fr}.languages{gap:3px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home"><div class="logo">GMA</div><div class="brand-name"><div>الشركة الشاملة للتطبيقات الحديثة</div><div>GLOBAL MODERN APPLICATION</div><span>APPLICATION MODERNE MONDIALE</span></div></a>
+<nav><a href="#home" data-i="home">Home</a><a href="#about" data-i="about">About Us</a><a href="#services" data-i="services">Services</a><a href="#services" data-i="solutions">Solutions</a><a href="#about" data-i="work">Our Work</a><a href="#contact" data-i="contact">Contact</a></nav>
+<div class="languages"><a href="index.html">EN</a> <a href="index-ar.html">عربي</a> <a href="index-fr.html">FR</a></div>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-content"><div class="eyebrow" data-i="tagline">INNOVATING TODAY. SECURING TOMORROW.</div><h1 data-i="title">Global Modern <span>Application</span></h1><p data-i="intro">Your Trusted Partner in IT Consulting, Application & Web Development, Smart Solutions and Cyber Security.</p><div class="actions"><a class="btn primary" href="#services" data-i="discover">Discover Our Services →</a><a class="btn" href="#contact" data-i="touch">Get in Touch ✉</a></div></div></section>
+<section class="section" id="services"><div class="section-heading"><h2 data-i="core">Our Core Services</h2><a href="#contact" data-i="explore">Explore All Services →</a></div><div class="services">
+<article class="service"><div class="icon">♙</div><div><h3 data-i="s1">IT Consulting</h3><p data-i="d1">Strategic guidance for your digital transformation</p></div></article>
+<article class="service"><div class="icon">⌘</div><div><h3 data-i="s2">Application & Web Development</h3><p data-i="d2">Innovative and scalable solutions</p></div></article>
+<article class="service"><div class="icon">☁</div><div><h3 data-i="s3">Smart Solutions & Automation</h3><p data-i="d3">Smarter technology for a more efficient future</p></div></article>
+<article class="service"><div class="icon">♢</div><div><h3 data-i="s4">Cyber Security</h3><p data-i="d4">Advanced protection for a safer digital world</p></div></article>
+<article class="service"><div class="icon">◉</div><div><h3 data-i="s5">Cloud Solutions</h3><p data-i="d5">Flexible, reliable and scalable cloud services</p></div></article>
+</div></section>
+<section class="about" id="about"><div class="building"><strong>GMA</strong></div><div class="about-copy"><h2 data-i="aboutTitle">About GMA</h2><h3 data-i="aboutSub">Pioneering Digital Innovation for a Smarter Tomorrow</h3><p data-i="aboutText">Global Modern Application (GMA) is a technology company specializing in innovative IT solutions, cutting-edge applications and robust cybersecurity services.</p><a class="btn" href="#contact" data-i="learn">Learn More →</a></div><div class="stats"><div class="stat"><strong>◎</strong><span data-i="global">Global Presence</span></div><div class="stat"><strong>↗</strong><span data-i="innovation">Innovation Driven</span></div><div class="stat"><strong>✓</strong><span data-i="trusted">Trusted Partner</span></div><div class="stat"><strong>∞</strong><span data-i="long">Long-Term Collaboration</span></div></div></section>
+<section class="cta" id="contact"><div><h2 data-i="ctaTitle">Let's Build a Smarter, More Secure Digital Future Together</h2><p data-i="ctaText">Partner with GMA for innovative solutions that drive your success.</p></div><a class="btn primary" href="mailto:contact@example.com" data-i="contactUs">Contact Us →</a></section>
+</main>
+<footer>© <span id="year"></span> Global Modern Application (GMA). <span data-i="rights">All Rights Reserved.</span></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
