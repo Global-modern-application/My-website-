@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -102,7 +101,7 @@ label{font-size:13px;font-weight:650}
 .auth-card p{color:#718096;margin:0 0 18px}
 .auth-card .field{margin:6px 0 14px}
 .auth-error{display:none;background:#ffeaec;color:#b62f3a;border-radius:9px;padding:10px;margin:8px 0;font-size:13px}
-.auth-screen[hidden]{display:none!important}
+.auth-screen[hidden],.auth-form[hidden]{display:none!important}
 .role-note{font-size:12px;color:#718096;margin-top:10px}
 .top-actions .logout{border:1px solid #e4eaf2;background:white;border-radius:9px;padding:8px 11px;color:#17263c}
 #addUserForm{display:grid;gap:12px;max-width:450px}
@@ -262,11 +261,7 @@ label{font-size:13px;font-weight:650}
 <section class="view" id="view-users">
   <div class="panel">
     <div class="panel-head"><h3 data-i="team">Équipe et rôles</h3></div>
-
-    <div class="notice" data-i="userNotice">
-      Seul le Directeur peut inviter et gérer les utilisateurs.
-    </div>
-
+    <div class="notice" data-i="userNotice">Seul le Directeur peut inviter et gérer les utilisateurs.</div>
     <div style="padding:20px;" id="userInvitationArea">
       <h3 data-i="addUser">Ajouter un utilisateur</h3>
       <form id="addUserForm">
@@ -286,22 +281,13 @@ label{font-size:13px;font-weight:650}
             <option value="reviewer">Réviseur</option>
           </select>
         </div>
-        <button type="submit" id="addUserButton" class="primary" data-i="inviteUser">
-          Inviter l'utilisateur
-        </button>
+        <button type="submit" id="addUserButton" class="primary" data-i="inviteUser">Inviter l'utilisateur</button>
         <p id="addUserMessage" aria-live="polite"></p>
       </form>
     </div>
-
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th data-i="name">Nom</th>
-            <th data-i="role">Rôle</th>
-            <th data-i="permissions">Autorisations</th>
-          </tr>
-        </thead>
+        <thead><tr><th data-i="name">Nom</th><th data-i="role">Rôle</th><th data-i="permissions">Autorisations</th></tr></thead>
         <tbody id="userRows"></tbody>
       </table>
     </div>
@@ -319,9 +305,7 @@ label{font-size:13px;font-weight:650}
     </div>
     <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
     <h4 data-i="githubTitle">Publication GitHub</h4>
-    <div class="notice" data-i="githubNotice">
-      Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.
-    </div>
+    <div class="notice" data-i="githubNotice">Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.</div>
     <label data-i="repo">Dépôt GitHub (à configurer)</label>
     <input class="field" value="Global-modern-application / My-website-" readonly>
     <label data-i="publishPath">Dossier de publication (à confirmer)</label>
@@ -487,6 +471,19 @@ function closeEditor(){$("editorModal").classList.remove("show")}
     <button class="primary" id="loginButton" type="submit" style="width:100%">Sign in</button>
     <div class="role-note">Staff accounts are created by the CMS administrator. Contact the Director if you need access.</div>
   </form>
+
+  <!-- NEW: first-time password setup for invited staff -->
+  <form class="auth-card auth-form" id="passwordSetupForm" hidden>
+    <div class="logo" style="background:#eaf2ff;color:#1769d2;margin-bottom:15px">🎓</div>
+    <h2>Welcome to Modern School Jemmel</h2>
+    <p>Create your personal CMS password.</p>
+    <label for="newPassword">New password</label>
+    <input class="field" id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="confirmPassword">Confirm password</label>
+    <input class="field" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+    <div class="auth-error" id="passwordError" role="alert"></div>
+    <button class="primary" id="passwordButton" type="submit" style="width:100%">Save password</button>
+  </form>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -497,6 +494,9 @@ function closeEditor(){$("editorModal").classList.remove("show")}
  const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
  let profile=null,session=null;
+
+ // Detect Supabase invitation or password-recovery links.
+ const invitationLink=/(?:[&#?])type=(?:invite|recovery)(?:&|$)/i.test(window.location.hash+window.location.search);
 
  const el=id=>document.getElementById(id);
  const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -514,6 +514,15 @@ function closeEditor(){$("editorModal").classList.remove("show")}
  }
 
  function showLogin(){
+   el('loginForm').hidden=false;
+   el('passwordSetupForm').hidden=true;
+   el('authScreen').hidden=false;
+   el('app').style.display='none';
+ }
+
+ function showPasswordSetup(){
+   el('loginForm').hidden=true;
+   el('passwordSetupForm').hidden=false;
    el('authScreen').hidden=false;
    el('app').style.display='none';
  }
@@ -635,7 +644,6 @@ function closeEditor(){$("editorModal").classList.remove("show")}
  // Display the whole team to the Director.
  // Other staff members can see only their own profile.
  window.renderUsers=async function(){
-   const form=el('addUserForm');
    const invitationArea=el('userInvitationArea');
 
    if(invitationArea){
@@ -975,6 +983,46 @@ function closeEditor(){$("editorModal").classList.remove("show")}
    await enterApp();
  });
 
+ // NEW: save the password chosen by an invited staff member.
+ el('passwordSetupForm').addEventListener('submit',async e=>{
+   e.preventDefault();
+
+   const password=el('newPassword').value;
+   const confirmation=el('confirmPassword').value;
+   const message=el('passwordError');
+   const button=el('passwordButton');
+
+   message.style.display='none';
+
+   if(password.length<8){
+     message.textContent='Password must contain at least 8 characters.';
+     message.style.display='block';
+     return;
+   }
+
+   if(password!==confirmation){
+     message.textContent='The passwords do not match.';
+     message.style.display='block';
+     return;
+   }
+
+   button.disabled=true;
+   button.textContent='Saving…';
+
+   const {error}=await db.auth.updateUser({password});
+
+   button.disabled=false;
+   button.textContent='Save password';
+
+   if(error){
+     message.textContent=error.message;
+     message.style.display='block';
+     return;
+   }
+
+   await enterApp();
+ });
+
  const logout=document.createElement('button');
  logout.className='logout';
  logout.textContent='Sign out';
@@ -991,8 +1039,19 @@ function closeEditor(){$("editorModal").classList.remove("show")}
 
  db.auth.getSession().then(async({data})=>{
    session=data.session;
-   if(session)await enterApp();
-   else showLogin();
+
+   if(session&&invitationLink){
+     showPasswordSetup();
+   }else if(session){
+     await enterApp();
+   }else{
+     showLogin();
+
+     const hashError=new URLSearchParams(window.location.hash.replace(/^#/,'')).get('error_description')
+       ||new URLSearchParams(window.location.search).get('error_description');
+
+     if(hashError)showError(decodeURIComponent(hashError.replace(/\+/g,' ')));
+   }
  });
 
  db.auth.onAuthStateChange((_event,newSession)=>{
