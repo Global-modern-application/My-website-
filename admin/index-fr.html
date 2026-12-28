@@ -172,288 +172,44 @@ label{font-size:13px;font-weight:650}
 
 <div class="content">
 <section class="view active" id="view-dashboard">
-  <div class="hero">
-    <div>
-      <h2 data-i="welcome">Bienvenue dans votre espace CMS</h2>
-      <p data-i="heroSub">Créer · Réviser · Publier — en français et en arabe</p>
-    </div>
-    <div class="hero-mark">🏫</div>
-  </div>
-
+  <div class="hero"><div><h2 data-i="welcome">Bienvenue dans votre espace CMS</h2><p data-i="heroSub">Créer · Réviser · Publier — en français et en arabe</p></div><div class="hero-mark">🏫</div></div>
   <div class="stats">
     <div class="stat"><span data-i="totalContent">Contenus au total</span><strong id="statTotal">0</strong><em data-i="allItems">Toutes les pages et actualités</em></div>
     <div class="stat"><span data-i="pending">En attente d'approbation</span><strong id="statPending">0</strong><em data-i="reviewQueue">File de révision</em></div>
     <div class="stat"><span data-i="published">Publiés</span><strong id="statPublished">0</strong><em data-i="liveItems">Prêts pour le site</em></div>
     <div class="stat"><span data-i="usersActive">Utilisateurs actifs</span><strong id="statUsers">0</strong><em data-i="teamAccess">Accès multi-utilisateurs</em></div>
   </div>
-
   <div class="columns">
-    <div class="panel">
-      <div class="panel-head">
-        <h3 data-i="recent">Contenus récents</h3>
-        <button class="ghost" onclick="showView('content')" data-i="viewAll">Voir tout →</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th data-i="title">Titre</th><th data-i="type">Type</th><th data-i="lang">Langue</th><th data-i="status">Statut</th></tr></thead>
-          <tbody id="recentRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head"><h3 data-i="quick">Actions rapides</h3></div>
-      <div class="quick">
-        <button class="primary" onclick="openEditor()" data-i="create">＋ Créer un contenu</button>
-        <button onclick="exportData()" data-i="export">⇩ Exporter les données</button>
-        <button onclick="document.getElementById('importFile').click()" data-i="import">⇧ Importer une sauvegarde</button>
-        <button onclick="showView('settings')" data-i="github">⌘ Configuration GitHub</button>
-      </div>
-    </div>
+    <div class="panel"><div class="panel-head"><h3 data-i="recent">Contenus récents</h3><button class="ghost" onclick="showView('content')" data-i="viewAll">Voir tout →</button></div><div class="table-wrap"><table><thead><tr><th data-i="title">Titre</th><th data-i="type">Type</th><th data-i="lang">Langue</th><th data-i="status">Statut</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+    <div class="panel"><div class="panel-head"><h3 data-i="quick">Actions rapides</h3></div><div class="quick"><button class="primary" onclick="openEditor()" data-i="create">＋ Créer un contenu</button><button onclick="exportData()" data-i="export">⇩ Exporter les données</button><button onclick="document.getElementById('importFile').click()" data-i="import">⇧ Importer une sauvegarde</button><button onclick="showView('settings')" data-i="github">⌘ Configuration GitHub</button></div></div>
   </div>
-
-  <div class="panel">
-    <div class="panel-head">
-      <h3 data-i="queue">À approuver</h3>
-      <button class="ghost" onclick="showView('approvals')" data-i="viewAll">Voir tout →</button>
-    </div>
-    <div id="dashboardApprovals"></div>
-  </div>
+  <div class="panel"><div class="panel-head"><h3 data-i="queue">À approuver</h3><button class="ghost" onclick="showView('approvals')" data-i="viewAll">Voir tout →</button></div><div id="dashboardApprovals"></div></div>
 </section>
 
-<section class="view" id="view-content">
-  <div class="panel">
-    <div class="panel-head">
-      <h3 data-i="contentLibrary">Bibliothèque de contenus</h3>
-      <button class="primary" onclick="openEditor()" data-i="newContent">＋ Nouveau contenu</button>
-    </div>
-    <div class="toolbar">
-      <input class="field" style="margin:0" id="searchContent" placeholder="Rechercher un contenu…" oninput="renderContent()">
-      <select class="select" id="filterStatus" onchange="renderContent()">
-        <option value="all" data-i="allStatuses">Tous les statuts</option>
-        <option value="draft" data-i="draft">Brouillon</option>
-        <option value="pending" data-i="pending">En attente</option>
-        <option value="approved" data-i="approved">Approuvé</option>
-        <option value="rejected" data-i="rejected">Refusé</option>
-        <option value="published" data-i="published">Publié</option>
-      </select>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th data-i="title">Titre</th><th data-i="type">Type</th><th data-i="lang">Langue</th><th data-i="status">Statut</th><th data-i="author">Auteur</th><th data-i="actions">Actions</th></tr></thead>
-        <tbody id="contentRows"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="view" id="view-approvals">
-  <div class="panel">
-    <div class="panel-head">
-      <h3 data-i="approvalTitle">Centre d'approbation</h3>
-      <span class="pill pending" id="approvalCount">0</span>
-    </div>
-    <p class="muted" data-i="approvalHint">Les contenus soumis doivent être approuvés avant publication.</p>
-    <div id="approvalRows"></div>
-  </div>
-</section>
-
-<section class="view" id="view-users">
-  <div class="panel">
-    <div class="panel-head"><h3 data-i="team">Équipe et rôles</h3></div>
-    <div class="notice" data-i="userNotice">Seul le Directeur peut inviter et gérer les utilisateurs.</div>
-    <div style="padding:20px;" id="userInvitationArea">
-      <h3 data-i="addUser">Ajouter un utilisateur</h3>
-      <form id="addUserForm">
-        <div>
-          <label for="newUserName" data-i="fullName">Nom complet</label>
-          <input class="field" id="newUserName" type="text" placeholder="Nom complet" required>
-        </div>
-        <div>
-          <label for="newUserEmail" data-i="emailAddress">Adresse email</label>
-          <input class="field" id="newUserEmail" type="email" placeholder="Adresse email" required>
-        </div>
-        <div>
-          <label for="newUserRole" data-i="role">Rôle</label>
-          <select class="field" id="newUserRole" required>
-            <option value="administrator">Administrateur</option>
-            <option value="editor">Éditeur</option>
-            <option value="reviewer">Réviseur</option>
-          </select>
-        </div>
-        <button type="submit" id="addUserButton" class="primary" data-i="inviteUser">Inviter l'utilisateur</button>
-        <p id="addUserMessage" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th data-i="name">Nom</th><th data-i="role">Rôle</th><th data-i="permissions">Autorisations</th></tr></thead>
-        <tbody id="userRows"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="view" id="view-settings">
-  <div class="panel">
-    <div class="panel-head"><h3 data-i="settingsTitle">Paramètres du CMS</h3></div>
-    <h4 data-i="languages">Langues du site</h4>
-    <p class="muted" data-i="languagesDesc">Le CMS gère deux versions indépendantes de chaque contenu.</p>
-    <div class="quick">
-      <button>🇫🇷 Français · FR</button>
-      <button>🇹🇳 العربية · AR · RTL</button>
-    </div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-    <h4 data-i="githubTitle">Publication GitHub</h4>
-    <div class="notice" data-i="githubNotice">Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.</div>
-    <label data-i="repo">Dépôt GitHub (à configurer)</label>
-    <input class="field" value="Global-modern-application / My-website-" readonly>
-    <label data-i="publishPath">Dossier de publication (à confirmer)</label>
-    <input class="field" placeholder="Ex. /content ou /data">
-    <button class="primary" onclick="exportData()" data-i="downloadExport">Télécharger l'export de contenu</button>
-  </div>
-</section>
-
+<section class="view" id="view-content"><div class="panel"><div class="panel-head"><h3 data-i="contentLibrary">Bibliothèque de contenus</h3><button class="primary" onclick="openEditor()" data-i="newContent">＋ Nouveau contenu</button></div><div class="toolbar"><input class="field" style="margin:0" id="searchContent" placeholder="Rechercher un contenu…" oninput="renderContent()"><select class="select" id="filterStatus" onchange="renderContent()"><option value="all" data-i="allStatuses">Tous les statuts</option><option value="draft" data-i="draft">Brouillon</option><option value="pending" data-i="pending">En attente</option><option value="approved" data-i="approved">Approuvé</option><option value="rejected" data-i="rejected">Refusé</option><option value="published" data-i="published">Publié</option></select></div><div class="table-wrap"><table><thead><tr><th data-i="title">Titre</th><th data-i="type">Type</th><th data-i="lang">Langue</th><th data-i="status">Statut</th><th data-i="author">Auteur</th><th data-i="actions">Actions</th></tr></thead><tbody id="contentRows"></tbody></table></div></div></section>
+<section class="view" id="view-approvals"><div class="panel"><div class="panel-head"><h3 data-i="approvalTitle">Centre d'approbation</h3><span class="pill pending" id="approvalCount">0</span></div><p class="muted" data-i="approvalHint">Les contenus soumis doivent être approuvés avant publication.</p><div id="approvalRows"></div></div></section>
+<section class="view" id="view-users"><div class="panel"><div class="panel-head"><h3 data-i="team">Équipe et rôles</h3></div><div class="notice" data-i="userNotice">Seul le Directeur peut inviter et gérer les utilisateurs.</div><div style="padding:20px;" id="userInvitationArea"><h3 data-i="addUser">Ajouter un utilisateur</h3><form id="addUserForm"><div><label for="newUserName" data-i="fullName">Nom complet</label><input class="field" id="newUserName" type="text" placeholder="Nom complet" required></div><div><label for="newUserEmail" data-i="emailAddress">Adresse email</label><input class="field" id="newUserEmail" type="email" placeholder="Adresse email" required></div><div><label for="newUserRole" data-i="role">Rôle</label><select class="field" id="newUserRole" required><option value="administrator">Administrateur</option><option value="editor">Éditeur</option><option value="reviewer">Réviseur</option></select></div><button type="submit" id="addUserButton" class="primary" data-i="inviteUser">Inviter l'utilisateur</button><p id="addUserMessage" aria-live="polite"></p></form></div><div class="table-wrap"><table><thead><tr><th data-i="name">Nom</th><th data-i="role">Rôle</th><th data-i="permissions">Autorisations</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section>
+<section class="view" id="view-settings"><div class="panel"><div class="panel-head"><h3 data-i="settingsTitle">Paramètres du CMS</h3></div><h4 data-i="languages">Langues du site</h4><p class="muted" data-i="languagesDesc">Le CMS gère deux versions indépendantes de chaque contenu.</p><div class="quick"><button>🇫🇷 Français · FR</button><button>🇹🇳 العربية · AR · RTL</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h4 data-i="githubTitle">Publication GitHub</h4><div class="notice" data-i="githubNotice">Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.</div><label data-i="repo">Dépôt GitHub (à configurer)</label><input class="field" value="Global-modern-application / My-website-" readonly><label data-i="publishPath">Dossier de publication (à confirmer)</label><input class="field" placeholder="Ex. /content ou /data"><button class="primary" onclick="exportData()" data-i="downloadExport">Télécharger l'export de contenu</button></div></section>
 <div class="footer">© 2026 Modern School Jemmel · CMS v1.0</div>
 </div>
 </main>
 </div>
 
 <input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)">
-
-<div class="modal-backdrop" id="editorModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="editorHeading">Créer un contenu</h3>
-      <button class="close" onclick="closeEditor()">✕</button>
-    </div>
-    <form id="contentForm" onsubmit="saveContent(event)">
-      <input type="hidden" id="editId">
-      <div class="form-grid">
-        <div>
-          <label data-i="contentType">Type de contenu</label>
-          <select class="field" id="contentType">
-            <option value="Page">Page</option>
-            <option value="Actualité">Actualité</option>
-            <option value="Événement">Événement</option>
-            <option value="Annonce">Annonce</option>
-          </select>
-        </div>
-        <div>
-          <label data-i="contentLanguage">Langue</label>
-          <select class="field" id="contentLanguage">
-            <option value="fr">Français</option>
-            <option value="ar">العربية</option>
-          </select>
-        </div>
-      </div>
-      <label data-i="title">Titre</label>
-      <input class="field" id="contentTitle" required>
-      <label data-i="body">Contenu</label>
-      <textarea class="field" id="contentBody" rows="6" required></textarea>
-      <label data-i="summary">Résumé (facultatif)</label>
-      <input class="field" id="contentSummary">
-      <div class="modal-footer">
-        <button type="button" class="ghost" onclick="closeEditor()" data-i="cancel">Annuler</button>
-        <button type="submit" class="primary" data-i="saveDraft">Enregistrer le brouillon</button>
-        <button type="button" class="primary" onclick="submitForApproval()" data-i="submitReview">Soumettre</button>
-      </div>
-    </form>
-  </div>
-</div>
+<div class="modal-backdrop" id="editorModal"><div class="modal"><div class="modal-head"><h3 id="editorHeading">Créer un contenu</h3><button class="close" onclick="closeEditor()">✕</button></div><form id="contentForm" onsubmit="saveContent(event)"><input type="hidden" id="editId"><div class="form-grid"><div><label data-i="contentType">Type de contenu</label><select class="field" id="contentType"><option value="Page">Page</option><option value="Actualité">Actualité</option><option value="Événement">Événement</option><option value="Annonce">Annonce</option></select></div><div><label data-i="contentLanguage">Langue</label><select class="field" id="contentLanguage"><option value="fr">Français</option><option value="ar">العربية</option></select></div></div><label data-i="title">Titre</label><input class="field" id="contentTitle" required><label data-i="body">Contenu</label><textarea class="field" id="contentBody" rows="6" required></textarea><label data-i="summary">Résumé (facultatif)</label><input class="field" id="contentSummary"><div class="modal-footer"><button type="button" class="ghost" onclick="closeEditor()" data-i="cancel">Annuler</button><button type="submit" class="primary" data-i="saveDraft">Enregistrer le brouillon</button><button type="button" class="primary" onclick="submitForApproval()" data-i="submitReview">Soumettre</button></div></form></div></div>
 
 <script>
 const translations={
-fr:{
-workspace:"ESPACE DE TRAVAIL",dashboard:"Tableau de bord",content:"Contenus",approvals:"Approbations",users:"Utilisateurs",settings:"Paramètres",
-cms:"Système de gestion de contenu",subtitle:"Gérez le site web de votre école",welcome:"Bienvenue dans votre espace CMS",
-heroSub:"Créer · Réviser · Publier — en français et en arabe",totalContent:"Contenus au total",allItems:"Toutes les pages et actualités",
-pending:"En attente d'approbation",reviewQueue:"File de révision",published:"Publiés",publishAction:"Publier",
-publishedMsg:"Contenu marqué comme publié dans le CMS.",confirmPublish:"Marquer ce contenu comme publié dans le CMS ?",
-liveItems:"Prêts pour le site",usersActive:"Utilisateurs actifs",teamAccess:"Accès multi-utilisateurs",
-recent:"Contenus récents",viewAll:"Voir tout →",title:"Titre",type:"Type",lang:"Langue",status:"Statut",
-quick:"Actions rapides",create:"＋ Créer un contenu",export:"⇩ Exporter les données",import:"⇧ Importer une sauvegarde",
-github:"⌘ Configuration GitHub",queue:"À approuver",contentLibrary:"Bibliothèque de contenus",newContent:"＋ Nouveau contenu",
-allStatuses:"Tous les statuts",draft:"Brouillon",approved:"Approuvé",rejected:"Refusé",author:"Auteur",actions:"Actions",
-approvalTitle:"Centre d'approbation",approvalHint:"Les contenus soumis doivent être approuvés avant publication.",
-team:"Équipe et rôles",userNotice:"Seul le Directeur peut inviter et gérer les utilisateurs.",
-addUser:"Ajouter un utilisateur",fullName:"Nom complet",emailAddress:"Adresse email",inviteUser:"Inviter l'utilisateur",
-sendingInvitation:"Envoi de l'invitation…",invitationSent:"Invitation envoyée avec succès.",
-onlyDirector:"Seul le Directeur peut inviter des utilisateurs.",noUsers:"Aucun utilisateur trouvé.",
-fullAccess:"Accès complet",manageSubmit:"Gérer et soumettre du contenu",createEdit:"Créer et modifier des brouillons",reviewOnly:"Examiner les soumissions",
-name:"Nom",role:"Rôle",permissions:"Autorisations",settingsTitle:"Paramètres du CMS",
-languages:"Langues du site",languagesDesc:"Le CMS gère deux versions indépendantes de chaque contenu.",
-githubTitle:"Publication GitHub",
-githubNotice:"Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.",
-repo:"Dépôt GitHub (à configurer)",publishPath:"Dossier de publication (à confirmer)",
-downloadExport:"Télécharger l'export de contenu",contentType:"Type de contenu",contentLanguage:"Langue",
-body:"Contenu",summary:"Résumé (facultatif)",cancel:"Annuler",saveDraft:"Enregistrer le brouillon",
-submitReview:"Soumettre",empty:"Aucun contenu pour le moment.",approve:"Approuver",reject:"Refuser",
-edit:"Modifier",delete:"Supprimer",submitted:"Soumis par",saved:"Brouillon enregistré.",
-sent:"Contenu soumis pour approbation.",approvedMsg:"Contenu approuvé.",rejectedMsg:"Contenu refusé.",
-confirmDelete:"Supprimer ce contenu ?",search:"Rechercher un contenu…",createHeading:"Créer un contenu",
-editHeading:"Modifier le contenu",noPending:"Aucun contenu en attente."
-},
-ar:{
-workspace:"مساحة العمل",dashboard:"لوحة التحكم",content:"المحتوى",approvals:"الموافقات",users:"المستخدمون",settings:"الإعدادات",
-cms:"نظام إدارة المحتوى",subtitle:"إدارة الموقع الإلكتروني للمدرسة",welcome:"مرحباً بكم في نظام إدارة المحتوى",
-heroSub:"أنشئ · راجع · انشر — بالفرنسية والعربية",totalContent:"إجمالي المحتوى",allItems:"جميع الصفحات والأخبار",
-pending:"بانتظار الموافقة",reviewQueue:"قائمة المراجعة",published:"تم النشر",publishAction:"نشر",
-publishedMsg:"تم تحديد المحتوى كمنشور في نظام إدارة المحتوى.",confirmPublish:"هل تريد تحديد هذا المحتوى كمنشور في نظام إدارة المحتوى؟",
-liveItems:"جاهز للنشر على الموقع",usersActive:"المستخدمون النشطون",teamAccess:"صلاحيات متعددة المستخدمين",
-recent:"أحدث المحتويات",viewAll:"عرض الكل ←",title:"العنوان",type:"النوع",lang:"اللغة",status:"الحالة",
-quick:"إجراءات سريعة",create:"＋ إنشاء محتوى",export:"⇩ تصدير البيانات",import:"⇧ استيراد نسخة احتياطية",
-github:"⌘ إعداد GitHub",queue:"بانتظار الموافقة",contentLibrary:"مكتبة المحتوى",newContent:"＋ محتوى جديد",
-allStatuses:"كل الحالات",draft:"مسودة",approved:"تمت الموافقة",rejected:"مرفوض",author:"الكاتب",actions:"الإجراءات",
-approvalTitle:"مركز الموافقات",approvalHint:"يجب الموافقة على المحتوى قبل نشره على الموقع.",
-team:"الفريق والصلاحيات",userNotice:"يمكن للمدير فقط دعوة المستخدمين وإدارتهم.",
-addUser:"إضافة مستخدم",fullName:"الاسم الكامل",emailAddress:"البريد الإلكتروني",inviteUser:"دعوة المستخدم",
-sendingInvitation:"جارٍ إرسال الدعوة…",invitationSent:"تم إرسال الدعوة بنجاح.",
-onlyDirector:"يمكن للمدير فقط دعوة المستخدمين.",noUsers:"لا يوجد مستخدمون.",
-fullAccess:"صلاحيات كاملة",manageSubmit:"إدارة المحتوى وإرساله",createEdit:"إنشاء المسودات وتعديلها",reviewOnly:"مراجعة المحتوى المرسل",
-name:"الاسم",role:"الدور",permissions:"الصلاحيات",settingsTitle:"إعدادات النظام",
-languages:"لغات الموقع",languagesDesc:"يدير النظام نسختين مستقلتين من كل محتوى.",
-githubTitle:"النشر عبر GitHub",
-githubNotice:"تعمل هذه النسخة محلياً في المتصفح. يتطلب النشر على GitHub Pages ربط المستودع بآلية آمنة على الخادم أو GitHub Actions. لا تضع رمز GitHub السري في هذه الصفحة.",
-repo:"مستودع GitHub (للإعداد)",publishPath:"مجلد النشر (يُحدد لاحقاً)",
-downloadExport:"تنزيل ملف المحتوى",contentType:"نوع المحتوى",contentLanguage:"اللغة",
-body:"المحتوى",summary:"ملخص (اختياري)",cancel:"إلغاء",saveDraft:"حفظ كمسودة",
-submitReview:"إرسال للمراجعة",empty:"لا يوجد محتوى حالياً.",approve:"موافقة",reject:"رفض",
-edit:"تعديل",delete:"حذف",submitted:"بواسطة",saved:"تم حفظ المسودة.",
-sent:"تم إرسال المحتوى للموافقة.",approvedMsg:"تمت الموافقة على المحتوى.",rejectedMsg:"تم رفض المحتوى.",
-confirmDelete:"هل تريد حذف هذا المحتوى؟",search:"ابحث عن محتوى…",createHeading:"إنشاء محتوى",
-editHeading:"تعديل المحتوى",noPending:"لا توجد محتويات بانتظار الموافقة."
-}
+fr:{workspace:"ESPACE DE TRAVAIL",dashboard:"Tableau de bord",content:"Contenus",approvals:"Approbations",users:"Utilisateurs",settings:"Paramètres",cms:"Système de gestion de contenu",subtitle:"Gérez le site web de votre école",welcome:"Bienvenue dans votre espace CMS",heroSub:"Créer · Réviser · Publier — en français et en arabe",totalContent:"Contenus au total",allItems:"Toutes les pages et actualités",pending:"En attente d'approbation",reviewQueue:"File de révision",published:"Publiés",publishAction:"Publier",publishedMsg:"Contenu marqué comme publié dans le CMS.",confirmPublish:"Marquer ce contenu comme publié dans le CMS ?",liveItems:"Prêts pour le site",usersActive:"Utilisateurs actifs",teamAccess:"Accès multi-utilisateurs",recent:"Contenus récents",viewAll:"Voir tout →",title:"Titre",type:"Type",lang:"Langue",status:"Statut",quick:"Actions rapides",create:"＋ Créer un contenu",export:"⇩ Exporter les données",import:"⇧ Importer une sauvegarde",github:"⌘ Configuration GitHub",queue:"À approuver",contentLibrary:"Bibliothèque de contenus",newContent:"＋ Nouveau contenu",allStatuses:"Tous les statuts",draft:"Brouillon",approved:"Approuvé",rejected:"Refusé",author:"Auteur",actions:"Actions",approvalTitle:"Centre d'approbation",approvalHint:"Les contenus soumis doivent être approuvés avant publication.",team:"Équipe et rôles",userNotice:"Seul le Directeur peut inviter et gérer les utilisateurs.",addUser:"Ajouter un utilisateur",fullName:"Nom complet",emailAddress:"Adresse email",inviteUser:"Inviter l'utilisateur",sendingInvitation:"Envoi de l'invitation…",invitationSent:"Invitation envoyée avec succès.",onlyDirector:"Seul le Directeur peut inviter des utilisateurs.",noUsers:"Aucun utilisateur trouvé.",fullAccess:"Accès complet",manageSubmit:"Gérer et soumettre du contenu",createEdit:"Créer et modifier des brouillons",reviewOnly:"Examiner les soumissions",name:"Nom",role:"Rôle",permissions:"Autorisations",settingsTitle:"Paramètres du CMS",languages:"Langues du site",languagesDesc:"Le CMS gère deux versions indépendantes de chaque contenu.",githubTitle:"Publication GitHub",githubNotice:"Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.",repo:"Dépôt GitHub (à configurer)",publishPath:"Dossier de publication (à confirmer)",downloadExport:"Télécharger l'export de contenu",contentType:"Type de contenu",contentLanguage:"Langue",body:"Contenu",summary:"Résumé (facultatif)",cancel:"Annuler",saveDraft:"Enregistrer le brouillon",submitReview:"Soumettre",empty:"Aucun contenu pour le moment.",approve:"Approuver",reject:"Refuser",edit:"Modifier",delete:"Supprimer",submitted:"Soumis par",saved:"Brouillon enregistré.",sent:"Contenu soumis pour approbation.",approvedMsg:"Contenu approuvé.",rejectedMsg:"Contenu refusé.",confirmDelete:"Supprimer ce contenu ?",search:"Rechercher un contenu…",createHeading:"Créer un contenu",editHeading:"Modifier le contenu",noPending:"Aucun contenu en attente."},
+ar:{workspace:"مساحة العمل",dashboard:"لوحة التحكم",content:"المحتوى",approvals:"الموافقات",users:"المستخدمون",settings:"الإعدادات",cms:"نظام إدارة المحتوى",subtitle:"إدارة الموقع الإلكتروني للمدرسة",welcome:"مرحباً بكم في نظام إدارة المحتوى",heroSub:"أنشئ · راجع · انشر — بالفرنسية والعربية",totalContent:"إجمالي المحتوى",allItems:"جميع الصفحات والأخبار",pending:"بانتظار الموافقة",reviewQueue:"قائمة المراجعة",published:"تم النشر",publishAction:"نشر",publishedMsg:"تم تحديد المحتوى كمنشور في نظام إدارة المحتوى.",confirmPublish:"هل تريد تحديد هذا المحتوى كمنشور في نظام إدارة المحتوى؟",liveItems:"جاهز للنشر على الموقع",usersActive:"المستخدمون النشطون",teamAccess:"صلاحيات متعددة المستخدمين",recent:"أحدث المحتويات",viewAll:"عرض الكل ←",title:"العنوان",type:"النوع",lang:"اللغة",status:"الحالة",quick:"إجراءات سريعة",create:"＋ إنشاء محتوى",export:"⇩ تصدير البيانات",import:"⇧ استيراد نسخة احتياطية",github:"⌘ إعداد GitHub",queue:"بانتظار الموافقة",contentLibrary:"مكتبة المحتوى",newContent:"＋ محتوى جديد",allStatuses:"كل الحالات",draft:"مسودة",approved:"تمت الموافقة",rejected:"مرفوض",author:"الكاتب",actions:"الإجراءات",approvalTitle:"مركز الموافقات",approvalHint:"يجب الموافقة على المحتوى قبل نشره على الموقع.",team:"الفريق والصلاحيات",userNotice:"يمكن للمدير فقط دعوة المستخدمين وإدارتهم.",addUser:"إضافة مستخدم",fullName:"الاسم الكامل",emailAddress:"البريد الإلكتروني",inviteUser:"دعوة المستخدم",sendingInvitation:"جارٍ إرسال الدعوة…",invitationSent:"تم إرسال الدعوة بنجاح.",onlyDirector:"يمكن للمدير فقط دعوة المستخدمين.",noUsers:"لا يوجد مستخدمون.",fullAccess:"صلاحيات كاملة",manageSubmit:"إدارة المحتوى وإرساله",createEdit:"إنشاء المسودات وتعديلها",reviewOnly:"مراجعة المحتوى المرسل",name:"الاسم",role:"الدور",permissions:"الصلاحيات",settingsTitle:"إعدادات النظام",languages:"لغات الموقع",languagesDesc:"يدير النظام نسختين مستقلتين من كل محتوى.",githubTitle:"النشر عبر GitHub",githubNotice:"تعمل هذه النسخة محلياً في المتصفح. يتطلب النشر على GitHub Pages ربط المستودع بآلية آمنة على الخادم أو GitHub Actions. لا تضع رمز GitHub السري في هذه الصفحة.",repo:"مستودع GitHub (للإعداد)",publishPath:"مجلد النشر (يُحدد لاحقاً)",downloadExport:"تنزيل ملف المحتوى",contentType:"نوع المحتوى",contentLanguage:"اللغة",body:"المحتوى",summary:"ملخص (اختياري)",cancel:"إلغاء",saveDraft:"حفظ كمسودة",submitReview:"إرسال للمراجعة",empty:"لا يوجد محتوى حالياً.",approve:"موافقة",reject:"رفض",edit:"تعديل",delete:"حذف",submitted:"بواسطة",saved:"تم حفظ المسودة.",sent:"تم إرسال المحتوى للموافقة.",approvedMsg:"تمت الموافقة على المحتوى.",rejectedMsg:"تم رفض المحتوى.",confirmDelete:"هل تريد حذف هذا المحتوى؟",search:"ابحث عن محتوى…",createHeading:"إنشاء محتوى",editHeading:"تعديل المحتوى",noPending:"لا توجد محتويات بانتظار الموافقة."}
 };
-
 let lang="fr",contents=[];
 const $=id=>document.getElementById(id);
 const t=k=>(translations[lang]||translations.fr)[k]||k;
-
 function pill(s){return `<span class="pill ${s}">${t(s)}</span>`}
-
-function setLang(v){
-  lang=v;
-  $("language").value=v;
-  document.documentElement.lang=v;
-  document.documentElement.dir=v==="ar"?"rtl":"ltr";
-  $("app").classList.toggle("rtl",v==="ar");
-  document.querySelectorAll("[data-i]").forEach(node=>{
-    const key=node.dataset.i;
-    if(translations[v][key])node.textContent=translations[v][key];
-  });
-  $("searchContent").placeholder=t("search");
-  renderAll();
-}
-
+function setLang(v){lang=v;$("language").value=v;document.documentElement.lang=v;document.documentElement.dir=v==="ar"?"rtl":"ltr";$("app").classList.toggle("rtl",v==="ar");document.querySelectorAll("[data-i]").forEach(node=>{const key=node.dataset.i;if(translations[v][key])node.textContent=translations[v][key]});$("searchContent").placeholder=t("search");renderAll()}
 $("language").addEventListener("change",e=>setLang(e.target.value));
-
-function showView(name){
-  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-  $("view-"+name).classList.add("active");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-}
-
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name))}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 function closeEditor(){$("editorModal").classList.remove("show")}
 </script>
@@ -461,18 +217,13 @@ function closeEditor(){$("editorModal").classList.remove("show")}
 <div class="auth-screen" id="authScreen">
   <form class="auth-card" id="loginForm">
     <div class="logo" style="background:#eaf2ff;color:#1769d2;margin-bottom:15px">🎓</div>
-    <h2>Modern School Jemmel</h2>
-    <p id="loginSubtitle">CMS staff sign in</p>
-    <label for="loginEmail">Email address</label>
-    <input class="field" id="loginEmail" type="email" autocomplete="username" required>
-    <label for="loginPassword">Password</label>
-    <input class="field" id="loginPassword" type="password" autocomplete="current-password" required>
+    <h2>Modern School Jemmel</h2><p id="loginSubtitle">CMS staff sign in</p>
+    <label for="loginEmail">Email address</label><input class="field" id="loginEmail" type="email" autocomplete="username" required>
+    <label for="loginPassword">Password</label><input class="field" id="loginPassword" type="password" autocomplete="current-password" required>
     <div class="auth-error" id="loginError" role="alert"></div>
     <button class="primary" id="loginButton" type="submit" style="width:100%">Sign in</button>
     <div class="role-note">Staff accounts are created by the CMS administrator. Contact the Director if you need access.</div>
   </form>
-
-  <!-- NEW: first-time password setup for invited staff -->
   <form class="auth-card auth-form" id="passwordSetupForm" hidden>
     <div class="logo" style="background:#eaf2ff;color:#1769d2;margin-bottom:15px">🎓</div>
     <h2>Welcome to Modern School Jemmel</h2>
@@ -491,578 +242,45 @@ function closeEditor(){$("editorModal").classList.remove("show")}
 (()=>{
  const SUPABASE_URL='https://thtvyzgjhdcokpjgknlg.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xHco-a5FvcnDto8OzUFWZw_SuwyWe1B';
- const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-
- let profile=null,session=null;
-
- // Detect Supabase invitation or password-recovery links.
  const invitationLink=/(?:[&#?])type=(?:invite|recovery)(?:&|$)/i.test(window.location.hash+window.location.search);
-
+ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ let profile=null,session=null;
  const el=id=>document.getElementById(id);
  const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
- const roleLabel={
-   director:{fr:'Directeur',ar:'المدير'},
-   administrator:{fr:'Administrateur',ar:'مسؤول'},
-   editor:{fr:'Éditeur',ar:'محرر'},
-   reviewer:{fr:'Réviseur',ar:'مراجع'}
- };
-
- function showError(message){
-   el('loginError').textContent=message;
-   el('loginError').style.display='block';
- }
-
- function showLogin(){
-   el('loginForm').hidden=false;
-   el('passwordSetupForm').hidden=true;
-   el('authScreen').hidden=false;
-   el('app').style.display='none';
- }
-
- function showPasswordSetup(){
-   el('loginForm').hidden=true;
-   el('passwordSetupForm').hidden=false;
-   el('authScreen').hidden=false;
-   el('app').style.display='none';
- }
-
- function showApp(){
-   el('authScreen').hidden=true;
-   el('app').style.display='grid';
- }
-
+ const roleLabel={director:{fr:'Directeur',ar:'المدير'},administrator:{fr:'Administrateur',ar:'مسؤول'},editor:{fr:'Éditeur',ar:'محرر'},reviewer:{fr:'Réviseur',ar:'مراجع'}};
+ function showError(message){el('loginError').textContent=message;el('loginError').style.display='block'}
+ function showLogin(){el('loginForm').hidden=false;el('passwordSetupForm').hidden=true;el('authScreen').hidden=false;el('app').style.display='none'}
+ function showPasswordSetup(){el('loginForm').hidden=true;el('passwordSetupForm').hidden=false;el('authScreen').hidden=false;el('app').style.display='none'}
+ function showApp(){el('authScreen').hidden=true;el('app').style.display='grid'}
  function isDirector(){return profile?.role==='director'}
-
- function canEdit(){
-   return ['director','administrator','editor'].includes(profile?.role);
- }
-
- function mapRow(r){
-   const ar=lang==='ar';
-   return {
-     id:r.content_key,
-     title:ar?(r.title_ar||r.title_fr):(r.title_fr||r.title_ar),
-     type:r.content_type||r.section,
-     lang:ar?'ar':'fr',
-     status:r.status,
-     author:r.author_name||profile?.full_name||session?.user?.email||'',
-     body:ar?(r.body_ar||r.body_fr):(r.body_fr||r.body_ar),
-     summary:ar?(r.summary_ar||r.summary_fr):(r.summary_fr||r.summary_ar),
-     _row:r
-   };
- }
-
- async function loadContent(){
-   const {data,error}=await db
-     .from('cms_content')
-     .select('*')
-     .eq('section','cms_item')
-     .order('updated_at',{ascending:false});
-
-   if(error)throw error;
-
-   contents=(data||[]).map(r=>{
-     let item=mapRow(r);
-     item.lang=(r.title_ar||r.body_ar)&&!(r.title_fr||r.body_fr)?'ar':'fr';
-     return item;
-   });
-
-   await renderAll();
- }
-
- window.renderStats=function(){
-   el('statTotal').textContent=contents.length;
-   el('statPending').textContent=contents.filter(x=>x.status==='pending').length;
-   el('statPublished').textContent=contents.filter(x=>x.status==='published').length;
- };
-
- window.renderRecent=function(){
-   el('recentRows').innerHTML=contents.slice(0,4).map(x=>`
-     <tr>
-       <td><strong>${escapeHtml(x.title)}</strong></td>
-       <td>${escapeHtml(x.type)}</td>
-       <td>${x.lang.toUpperCase()}</td>
-       <td>${pill(x.status)}</td>
-     </tr>
-   `).join('')||`<tr><td colspan="4" class="empty">${t('empty')}</td></tr>`;
- };
-
- window.renderContent=function(){
-   let q=(el('searchContent')?.value||'').toLowerCase();
-   let f=el('filterStatus')?.value||'all';
-
-   let arr=contents.filter(x=>
-     (x.title+' '+x.type).toLowerCase().includes(q)&&
-     (f==='all'||x.status===f)
-   );
-
-   el('contentRows').innerHTML=arr.map(x=>{
-     let edit=canEdit()&&(!['approved','published'].includes(x.status)||isDirector());
-
-     return `<tr>
-       <td><strong>${escapeHtml(x.title)}</strong></td>
-       <td>${escapeHtml(x.type)}</td>
-       <td>${x.lang.toUpperCase()}</td>
-       <td>${pill(x.status)}</td>
-       <td>${escapeHtml(x.author)}</td>
-       <td><div class="actions">
-         ${edit?`<button class="ghost" onclick="editContent('${x.id}')">${t('edit')}</button>`:''}
-         ${isDirector()&&x.status==='approved'?`<button class="success" onclick="publishContent('${x.id}')">${t('publishAction')}</button>`:''}
-         ${isDirector()?`<button class="danger" onclick="deleteContent('${x.id}')">${t('delete')}</button>`:''}
-       </div></td>
-     </tr>`;
-   }).join('')||`<tr><td colspan="6" class="empty">${t('empty')}</td></tr>`;
- };
-
- window.approvalHTML=function(x){
-   if(!isDirector()){
-     return `<div class="approval-item">
-       <div><strong>${escapeHtml(x.title)}</strong>
-       <small>${escapeHtml(x.author)} · ${x.lang.toUpperCase()} · ${escapeHtml(x.type)}</small></div>
-       <span class="pill pending">${t('pending')}</span>
-     </div>`;
-   }
-
-   return `<div class="approval-item">
-     <div><strong>${escapeHtml(x.title)}</strong>
-     <small>${escapeHtml(x.author)} · ${x.lang.toUpperCase()} · ${escapeHtml(x.type)}</small></div>
-     <div class="approval-actions">
-       <button class="success" onclick="setStatus('${x.id}','approved')">✓ ${t('approve')}</button>
-       <button class="danger" onclick="setStatus('${x.id}','rejected')">× ${t('reject')}</button>
-     </div>
-   </div>`;
- };
-
- window.renderApprovals=function(){
-   let a=contents.filter(x=>x.status==='pending');
-   el('approvalCount').textContent=a.length;
-   el('approvalRows').innerHTML=a.map(approvalHTML).join('')||`<div class="empty">${t('noPending')}</div>`;
-   el('dashboardApprovals').innerHTML=a.slice(0,3).map(approvalHTML).join('')||`<div class="empty">${t('noPending')}</div>`;
- };
-
- // Display the whole team to the Director.
- // Other staff members can see only their own profile.
- window.renderUsers=async function(){
-   const invitationArea=el('userInvitationArea');
-
-   if(invitationArea){
-     invitationArea.style.display=isDirector()?'block':'none';
-   }
-
-   let rows=[];
-
-   if(isDirector()){
-     const {data,error}=await db
-       .from('cms_profiles')
-       .select('id,full_name,role')
-       .order('created_at',{ascending:true});
-
-     if(error){
-       el('userRows').innerHTML=
-         `<tr><td colspan="3">${escapeHtml(error.message)}</td></tr>`;
-       el('statUsers').textContent='—';
-       return;
-     }
-
-     rows=data||[];
-   }else if(profile){
-     rows=[profile];
-   }
-
-   el('userRows').innerHTML=rows.map(u=>{
-     const role=u.role;
-     const name=u.full_name||'—';
-
-     const permissions={
-       director:t('fullAccess'),
-       administrator:t('manageSubmit'),
-       editor:t('createEdit'),
-       reviewer:t('reviewOnly')
-     };
-
-     return `<tr>
-       <td><strong>${escapeHtml(name)}</strong></td>
-       <td>${roleLabel[role]?.[lang]||escapeHtml(role)}</td>
-       <td>${permissions[role]||'—'}</td>
-     </tr>`;
-   }).join('')||`<tr><td colspan="3" class="empty">${t('noUsers')}</td></tr>`;
-
-   el('statUsers').textContent=rows.length;
- };
-
- window.renderAll=async function(){
-   renderStats();
-   renderRecent();
-   renderContent();
-   renderApprovals();
-   el('currentUser').textContent=profile?.full_name||session?.user?.email||'';
-   await renderUsers();
- };
-
- window.openEditor=function(){
-   if(!canEdit()){
-     alert('Your account is not allowed to edit content.');
-     return;
-   }
-
-   el('contentForm').reset();
-   el('editId').value='';
-   el('editorHeading').textContent=t('createHeading');
-   el('editorModal').classList.add('show');
- };
-
- window.editContent=function(id){
-   let x=contents.find(c=>String(c.id)===String(id));
-
-   if(!x||!canEdit()||(['approved','published'].includes(x.status)&&!isDirector()))return;
-
-   el('editId').value=x.id;
-   el('contentTitle').value=x.title;
-   el('contentType').value=x.type;
-   el('contentLanguage').value=x.lang;
-   el('contentBody').value=x.body;
-   el('contentSummary').value=x.summary||'';
-   el('editorHeading').textContent=t('editHeading');
-   el('editorModal').classList.add('show');
- };
-
- async function saveRemote(status){
-   if(!canEdit())throw new Error('Your role cannot edit content.');
-
-   let id=el('editId').value||crypto.randomUUID();
-   let language=el('contentLanguage').value;
-   let title=el('contentTitle').value.trim();
-   let body=el('contentBody').value.trim();
-   let summary=el('contentSummary').value.trim();
-   let type=el('contentType').value;
-
-   let old=contents.find(x=>String(x.id)===String(id));
-
-   let row={
-     section:'cms_item',
-     content_key:String(id),
-     content_type:type,
-     status,
-     created_by:old?._row?.created_by||session.user.id,
-     updated_by:session.user.id
-   };
-
-   row.title_fr=language==='fr'?title:(old?._row?.title_fr||'');
-   row.title_ar=language==='ar'?title:(old?._row?.title_ar||'');
-   row.body_fr=language==='fr'?body:(old?._row?.body_fr||'');
-   row.body_ar=language==='ar'?body:(old?._row?.body_ar||'');
-   row.summary_fr=language==='fr'?summary:(old?._row?.summary_fr||'');
-   row.summary_ar=language==='ar'?summary:(old?._row?.summary_ar||'');
-   row.author_name=profile.full_name||session.user.email;
-
-   const {error}=await db
-     .from('cms_content')
-     .upsert(row,{onConflict:'section,content_key'});
-
-   if(error)throw error;
-
-   await loadContent();
- }
-
- window.saveContent=async function(e){
-   e.preventDefault();
-
-   try{
-     await saveRemote('draft');
-     closeEditor();
-     alert(t('saved'));
-   }catch(err){
-     alert(err.message);
-   }
- };
-
- window.submitForApproval=async function(){
-   if(!el('contentTitle').value.trim()||!el('contentBody').value.trim()){
-     el('contentForm').reportValidity();
-     return;
-   }
-
-   try{
-     await saveRemote('pending');
-     closeEditor();
-     alert(t('sent'));
-   }catch(err){
-     alert(err.message);
-   }
- };
-
- window.setStatus=async function(id,status){
-   if(!isDirector()){
-     alert('Only the Director can approve, reject or publish.');
-     return;
-   }
-
-   const {error}=await db
-     .from('cms_content')
-     .update({status,updated_by:session.user.id})
-     .eq('section','cms_item')
-     .eq('content_key',String(id));
-
-   if(error){
-     alert(error.message);
-     return;
-   }
-
-   await loadContent();
-   alert(status==='approved'?t('approvedMsg'):t('rejectedMsg'));
- };
-
- window.publishContent=async function(id){
-   if(!isDirector()){
-     alert('Only the Director can publish content.');
-     return;
-   }
-
-   const item=contents.find(x=>String(x.id)===String(id));
-
-   if(!item||item.status!=='approved'){
-     alert('Only approved content can be marked as published.');
-     return;
-   }
-
-   if(!confirm(t('confirmPublish')))return;
-
-   const {error}=await db
-     .from('cms_content')
-     .update({status:'published',updated_by:session.user.id})
-     .eq('section','cms_item')
-     .eq('content_key',String(id))
-     .eq('status','approved');
-
-   if(error){
-     alert(error.message);
-     return;
-   }
-
-   await loadContent();
-   alert(t('publishedMsg'));
- };
-
- window.deleteContent=async function(id){
-   if(!isDirector())return;
-   if(!confirm(t('confirmDelete')))return;
-
-   const {error}=await db
-     .from('cms_content')
-     .delete()
-     .eq('section','cms_item')
-     .eq('content_key',String(id));
-
-   if(error){
-     alert(error.message);
-     return;
-   }
-
-   await loadContent();
- };
-
- window.exportData=function(){
-   let blob=new Blob([
-     JSON.stringify({
-       product:'Modern School Jemmel CMS',
-       version:2,
-       exportedAt:new Date().toISOString(),
-       contents
-     },null,2)
-   ],{type:'application/json'});
-
-   let a=document.createElement('a');
-   a.href=URL.createObjectURL(blob);
-   a.download='modern-school-jemmel-content.json';
-   a.click();
-   URL.revokeObjectURL(a.href);
- };
-
- window.importData=function(){
-   alert('Import will be enabled after the secure database workflow is completed.');
- };
-
- async function loadProfile(){
-   const {data,error}=await db
-     .from('cms_profiles')
-     .select('id,full_name,role')
-     .eq('id',session.user.id)
-     .single();
-
-   if(error)throw error;
-
-   profile=data;
-
-   if(!profile){
-     throw new Error('No CMS profile found. Ask the Director to provision your account.');
-   }
- }
-
- async function enterApp(){
-   try{
-     await loadProfile();
-     await loadContent();
-     showApp();
-     await renderAll();
-   }catch(e){
-     await db.auth.signOut();
-     profile=null;
-     showLogin();
-     showError(e.message||'Could not load your CMS profile.');
-   }
- }
-
- // Director-only invitation form.
- el('addUserForm').addEventListener('submit',async e=>{
-   e.preventDefault();
-
-   if(!isDirector()){
-     alert(t('onlyDirector'));
-     return;
-   }
-
-   const button=el('addUserButton');
-   const message=el('addUserMessage');
-
-   button.disabled=true;
-   button.textContent=t('sendingInvitation');
-   message.textContent='';
-   message.className='';
-
-   try{
-     const {data,error}=await db.functions.invoke(
-       'manage-cms-users',
-       {
-         body:{
-           full_name:el('newUserName').value.trim(),
-           email:el('newUserEmail').value.trim(),
-           role:el('newUserRole').value
-         }
-       }
-     );
-
-     if(error)throw error;
-     if(data?.error)throw new Error(data.error);
-
-     message.textContent=t('invitationSent');
-     message.className='success-message';
-
-     el('addUserForm').reset();
-
-     await renderUsers();
-
-   }catch(error){
-     message.textContent='Error: '+(error.message||'Invitation failed.');
-     message.className='error';
-   }finally{
-     button.disabled=false;
-     button.textContent=t('inviteUser');
-   }
- });
-
- el('loginForm').addEventListener('submit',async e=>{
-   e.preventDefault();
-
-   el('loginButton').disabled=true;
-   el('loginError').style.display='none';
-
-   const {data,error}=await db.auth.signInWithPassword({
-     email:el('loginEmail').value.trim(),
-     password:el('loginPassword').value
-   });
-
-   el('loginButton').disabled=false;
-
-   if(error){
-     showError(error.message);
-     return;
-   }
-
-   session=data.session;
-   await enterApp();
- });
-
- // NEW: save the password chosen by an invited staff member.
- el('passwordSetupForm').addEventListener('submit',async e=>{
-   e.preventDefault();
-
-   const password=el('newPassword').value;
-   const confirmation=el('confirmPassword').value;
-   const message=el('passwordError');
-   const button=el('passwordButton');
-
-   message.style.display='none';
-
-   if(password.length<8){
-     message.textContent='Password must contain at least 8 characters.';
-     message.style.display='block';
-     return;
-   }
-
-   if(password!==confirmation){
-     message.textContent='The passwords do not match.';
-     message.style.display='block';
-     return;
-   }
-
-   button.disabled=true;
-   button.textContent='Saving…';
-
-   const {error}=await db.auth.updateUser({password});
-
-   button.disabled=false;
-   button.textContent='Save password';
-
-   if(error){
-     message.textContent=error.message;
-     message.style.display='block';
-     return;
-   }
-
-   await enterApp();
- });
-
- const logout=document.createElement('button');
- logout.className='logout';
- logout.textContent='Sign out';
-
- logout.onclick=async()=>{
-   await db.auth.signOut();
-   session=null;
-   profile=null;
-   contents=[];
-   showLogin();
- };
-
- document.querySelector('.top-actions').appendChild(logout);
-
- db.auth.getSession().then(async({data})=>{
-   session=data.session;
-
-   if(session&&invitationLink){
-     showPasswordSetup();
-   }else if(session){
-     await enterApp();
-   }else{
-     showLogin();
-
-     const hashError=new URLSearchParams(window.location.hash.replace(/^#/,'')).get('error_description')
-       ||new URLSearchParams(window.location.search).get('error_description');
-
-     if(hashError)showError(decodeURIComponent(hashError.replace(/\+/g,' ')));
-   }
- });
-
- db.auth.onAuthStateChange((_event,newSession)=>{
-   session=newSession;
-
-   if(!session){
-     profile=null;
-     contents=[];
-     showLogin();
-   }
- });
+ function canEdit(){return ['director','administrator','editor'].includes(profile?.role)}
+ function mapRow(r){const ar=lang==='ar';return{id:r.content_key,title:ar?(r.title_ar||r.title_fr):(r.title_fr||r.title_ar),type:r.content_type||r.section,lang:ar?'ar':'fr',status:r.status,author:r.author_name||profile?.full_name||session?.user?.email||'',body:ar?(r.body_ar||r.body_fr):(r.body_fr||r.body_ar),summary:ar?(r.summary_ar||r.summary_fr):(r.summary_fr||r.summary_ar),_row:r}}
+ async function loadContent(){const {data,error}=await db.from('cms_content').select('*').eq('section','cms_item').order('updated_at',{ascending:false});if(error)throw error;contents=(data||[]).map(r=>{let item=mapRow(r);item.lang=(r.title_ar||r.body_ar)&&!(r.title_fr||r.body_fr)?'ar':'fr';return item});await renderAll()}
+ window.renderStats=function(){el('statTotal').textContent=contents.length;el('statPending').textContent=contents.filter(x=>x.status==='pending').length;el('statPublished').textContent=contents.filter(x=>x.status==='published').length};
+ window.renderRecent=function(){el('recentRows').innerHTML=contents.slice(0,4).map(x=>`<tr><td><strong>${escapeHtml(x.title)}</strong></td><td>${escapeHtml(x.type)}</td><td>${x.lang.toUpperCase()}</td><td>${pill(x.status)}</td></tr>`).join('')||`<tr><td colspan="4" class="empty">${t('empty')}</td></tr>`};
+ window.renderContent=function(){let q=(el('searchContent')?.value||'').toLowerCase();let f=el('filterStatus')?.value||'all';let arr=contents.filter(x=>(x.title+' '+x.type).toLowerCase().includes(q)&&(f==='all'||x.status===f));el('contentRows').innerHTML=arr.map(x=>{let edit=canEdit()&&(!['approved','published'].includes(x.status)||isDirector());return `<tr><td><strong>${escapeHtml(x.title)}</strong></td><td>${escapeHtml(x.type)}</td><td>${x.lang.toUpperCase()}</td><td>${pill(x.status)}</td><td>${escapeHtml(x.author)}</td><td><div class="actions">${edit?`<button class="ghost" onclick="editContent('${x.id}')">${t('edit')}</button>`:''}${isDirector()&&x.status==='approved'?`<button class="success" onclick="publishContent('${x.id}')">${t('publishAction')}</button>`:''}${isDirector()?`<button class="danger" onclick="deleteContent('${x.id}')">${t('delete')}</button>`:''}</div></td></tr>`}).join('')||`<tr><td colspan="6" class="empty">${t('empty')}</td></tr>`};
+ window.approvalHTML=function(x){if(!isDirector())return `<div class="approval-item"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.author)} · ${x.lang.toUpperCase()} · ${escapeHtml(x.type)}</small></div><span class="pill pending">${t('pending')}</span></div>`;return `<div class="approval-item"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.author)} · ${x.lang.toUpperCase()} · ${escapeHtml(x.type)}</small></div><div class="approval-actions"><button class="success" onclick="setStatus('${x.id}','approved')">✓ ${t('approve')}</button><button class="danger" onclick="setStatus('${x.id}','rejected')">× ${t('reject')}</button></div></div>`};
+ window.renderApprovals=function(){let a=contents.filter(x=>x.status==='pending');el('approvalCount').textContent=a.length;el('approvalRows').innerHTML=a.map(approvalHTML).join('')||`<div class="empty">${t('noPending')}</div>`;el('dashboardApprovals').innerHTML=a.slice(0,3).map(approvalHTML).join('')||`<div class="empty">${t('noPending')}</div>`};
+ window.renderUsers=async function(){const invitationArea=el('userInvitationArea');if(invitationArea)invitationArea.style.display=isDirector()?'block':'none';let rows=[];if(isDirector()){const {data,error}=await db.from('cms_profiles').select('id,full_name,role').order('created_at',{ascending:true});if(error){el('userRows').innerHTML=`<tr><td colspan="3">${escapeHtml(error.message)}</td></tr>`;el('statUsers').textContent='—';return}rows=data||[]}else if(profile){rows=[profile]}el('userRows').innerHTML=rows.map(u=>{const role=u.role,name=u.full_name||'—';const permissions={director:t('fullAccess'),administrator:t('manageSubmit'),editor:t('createEdit'),reviewer:t('reviewOnly')};return `<tr><td><strong>${escapeHtml(name)}</strong></td><td>${roleLabel[role]?.[lang]||escapeHtml(role)}</td><td>${permissions[role]||'—'}</td></tr>`}).join('')||`<tr><td colspan="3" class="empty">${t('noUsers')}</td></tr>`;el('statUsers').textContent=rows.length};
+ window.renderAll=async function(){renderStats();renderRecent();renderContent();renderApprovals();el('currentUser').textContent=profile?.full_name||session?.user?.email||'';await renderUsers()};
+ window.openEditor=function(){if(!canEdit()){alert('Your account is not allowed to edit content.');return}el('contentForm').reset();el('editId').value='';el('editorHeading').textContent=t('createHeading');el('editorModal').classList.add('show')};
+ window.editContent=function(id){let x=contents.find(c=>String(c.id)===String(id));if(!x||!canEdit()||(['approved','published'].includes(x.status)&&!isDirector()))return;el('editId').value=x.id;el('contentTitle').value=x.title;el('contentType').value=x.type;el('contentLanguage').value=x.lang;el('contentBody').value=x.body;el('contentSummary').value=x.summary||'';el('editorHeading').textContent=t('editHeading');el('editorModal').classList.add('show')};
+ async function saveRemote(status){if(!canEdit())throw new Error('Your role cannot edit content.');let id=el('editId').value||crypto.randomUUID();let language=el('contentLanguage').value;let title=el('contentTitle').value.trim();let body=el('contentBody').value.trim();let summary=el('contentSummary').value.trim();let type=el('contentType').value;let old=contents.find(x=>String(x.id)===String(id));let row={section:'cms_item',content_key:String(id),content_type:type,status,created_by:old?._row?.created_by||session.user.id,updated_by:session.user.id};row.title_fr=language==='fr'?title:(old?._row?.title_fr||'');row.title_ar=language==='ar'?title:(old?._row?.title_ar||'');row.body_fr=language==='fr'?body:(old?._row?.body_fr||'');row.body_ar=language==='ar'?body:(old?._row?.body_ar||'');row.summary_fr=language==='fr'?summary:(old?._row?.summary_fr||'');row.summary_ar=language==='ar'?summary:(old?._row?.summary_ar||'');row.author_name=profile.full_name||session.user.email;const {error}=await db.from('cms_content').upsert(row,{onConflict:'section,content_key'});if(error)throw error;await loadContent()}
+ window.saveContent=async function(e){e.preventDefault();try{await saveRemote('draft');closeEditor();alert(t('saved'))}catch(err){alert(err.message)}};
+ window.submitForApproval=async function(){if(!el('contentTitle').value.trim()||!el('contentBody').value.trim()){el('contentForm').reportValidity();return}try{await saveRemote('pending');closeEditor();alert(t('sent'))}catch(err){alert(err.message)}};
+ window.setStatus=async function(id,status){if(!isDirector()){alert('Only the Director can approve, reject or publish.');return}const {error}=await db.from('cms_content').update({status,updated_by:session.user.id}).eq('section','cms_item').eq('content_key',String(id));if(error){alert(error.message);return}await loadContent();alert(status==='approved'?t('approvedMsg'):t('rejectedMsg'))};
+ window.publishContent=async function(id){if(!isDirector()){alert('Only the Director can publish content.');return}const item=contents.find(x=>String(x.id)===String(id));if(!item||item.status!=='approved'){alert('Only approved content can be marked as published.');return}if(!confirm(t('confirmPublish')))return;const {error}=await db.from('cms_content').update({status:'published',updated_by:session.user.id}).eq('section','cms_item').eq('content_key',String(id)).eq('status','approved');if(error){alert(error.message);return}await loadContent();alert(t('publishedMsg'))};
+ window.deleteContent=async function(id){if(!isDirector())return;if(!confirm(t('confirmDelete')))return;const {error}=await db.from('cms_content').delete().eq('section','cms_item').eq('content_key',String(id));if(error){alert(error.message);return}await loadContent()};
+ window.exportData=function(){let blob=new Blob([JSON.stringify({product:'Modern School Jemmel CMS',version:2,exportedAt:new Date().toISOString(),contents},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modern-school-jemmel-content.json';a.click();URL.revokeObjectURL(a.href)};
+ window.importData=function(){alert('Import will be enabled after the secure database workflow is completed.')};
+ async function loadProfile(){const {data,error}=await db.from('cms_profiles').select('id,full_name,role').eq('id',session.user.id).single();if(error)throw error;profile=data;if(!profile)throw new Error('No CMS profile found. Ask the Director to provision your account.')}
+ async function enterApp(){try{await loadProfile();await loadContent();showApp();await renderAll()}catch(e){await db.auth.signOut();profile=null;showLogin();showError(e.message||'Could not load your CMS profile.')}}
+ el('addUserForm').addEventListener('submit',async e=>{e.preventDefault();if(!isDirector()){alert(t('onlyDirector'));return}const button=el('addUserButton'),message=el('addUserMessage');button.disabled=true;button.textContent=t('sendingInvitation');message.textContent='';message.className='';try{const {data,error}=await db.functions.invoke('manage-cms-users',{body:{full_name:el('newUserName').value.trim(),email:el('newUserEmail').value.trim(),role:el('newUserRole').value}});if(error)throw error;if(data?.error)throw new Error(data.error);message.textContent=t('invitationSent');message.className='success-message';el('addUserForm').reset();await renderUsers()}catch(error){message.textContent='Error: '+(error.message||'Invitation failed.');message.className='error'}finally{button.disabled=false;button.textContent=t('inviteUser')}});
+ el('loginForm').addEventListener('submit',async e=>{e.preventDefault();el('loginButton').disabled=true;el('loginError').style.display='none';const {data,error}=await db.auth.signInWithPassword({email:el('loginEmail').value.trim(),password:el('loginPassword').value});el('loginButton').disabled=false;if(error){showError(error.message);return}session=data.session;await enterApp()});
+ el('passwordSetupForm').addEventListener('submit',async e=>{e.preventDefault();const password=el('newPassword').value,confirmation=el('confirmPassword').value,message=el('passwordError'),button=el('passwordButton');message.style.display='none';if(password.length<8){message.textContent='Password must contain at least 8 characters.';message.style.display='block';return}if(password!==confirmation){message.textContent='The passwords do not match.';message.style.display='block';return}button.disabled=true;button.textContent='Saving…';const {error}=await db.auth.updateUser({password});button.disabled=false;button.textContent='Save password';if(error){message.textContent=error.message;message.style.display='block';return}await enterApp()});
+ const logout=document.createElement('button');logout.className='logout';logout.textContent='Sign out';logout.onclick=async()=>{await db.auth.signOut();session=null;profile=null;contents=[];showLogin()};document.querySelector('.top-actions').appendChild(logout);
+ db.auth.getSession().then(async({data})=>{session=data.session;if(session&&invitationLink){showPasswordSetup()}else if(session){await enterApp()}else{showLogin();const hashError=new URLSearchParams(window.location.hash.replace(/^#/,'')).get('error_description')||new URLSearchParams(window.location.search).get('error_description');if(hashError)showError(decodeURIComponent(hashError.replace(/\+/g,' ')))}});
+ db.auth.onAuthStateChange((_event,newSession)=>{session=newSession;if(!session){profile=null;contents=[];showLogin()}});
 })();
 </script>
 
