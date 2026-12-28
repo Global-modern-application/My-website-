@@ -50,9 +50,59 @@
 <section class="view" id="view-approvals">
   <div class="panel"><div class="panel-head"><h3 data-i="approvalTitle">Centre d'approbation</h3><span class="pill pending" id="approvalCount">0</span></div><p class="muted" data-i="approvalHint">Les contenus soumis doivent être approuvés avant publication.</p><div id="approvalRows"></div></div>
 </section>
+
 <section class="view" id="view-users">
-  <div class="panel"><div class="panel-head"><h3 data-i="team">Équipe et rôles</h3></div><div class="notice" data-i="userNotice">Mode démonstration : les rôles illustrent le workflow. Une authentification sécurisée doit être activée côté serveur avant une mise en production multi-utilisateurs.</div><div class="table-wrap"><table><thead><tr><th data-i="name">Nom</th><th data-i="role">Rôle</th><th data-i="permissions">Autorisations</th></tr></thead><tbody id="userRows"></tbody></table></div></div>
+  <div class="panel">
+    <div class="panel-head">
+      <h3 data-i="team">Équipe et rôles</h3>
+    </div>
+
+    <div class="notice">
+      Seul le Directeur peut inviter et gérer les utilisateurs.
+    </div>
+
+    <div style="padding:20px;">
+      <h3>Ajouter un utilisateur</h3>
+
+      <form id="addUserForm" style="display:grid;gap:12px;max-width:450px;">
+        <input id="newUserName" type="text"
+          placeholder="Nom complet" required
+          style="padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+        <input id="newUserEmail" type="email"
+          placeholder="Adresse email" required
+          style="padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+        <select id="newUserRole" required
+          style="padding:12px;border:1px solid #ccc;border-radius:8px;">
+          <option value="administrator">Administrateur</option>
+          <option value="editor">Éditeur</option>
+          <option value="reviewer">Réviseur</option>
+        </select>
+
+        <button type="submit" id="addUserButton" class="btn primary">
+          Inviter l'utilisateur
+        </button>
+
+        <p id="addUserMessage"></p>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Rôle</th>
+            <th>Autorisations</th>
+          </tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
+
 <section class="view" id="view-settings">
   <div class="panel"><div class="panel-head"><h3 data-i="settingsTitle">Paramètres du CMS</h3></div><h4 data-i="languages">Langues du site</h4><p class="muted" data-i="languagesDesc">Le CMS gère deux versions indépendantes de chaque contenu.</p><div class="quick"><button>🇫🇷 Français · FR</button><button>🇹🇳 العربية · AR · RTL</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h4 data-i="githubTitle">Publication GitHub</h4><div class="notice" data-i="githubNotice">Cette version fonctionne localement dans votre navigateur. Pour publier sur GitHub Pages, il faut connecter le dépôt avec un mécanisme sécurisé côté serveur ou un workflow GitHub Actions. Ne collez jamais un jeton GitHub dans cette page.</div><label data-i="repo">Dépôt GitHub (à configurer)</label><input class="field" value="Global-modern-application / My-website-" readonly><label data-i="publishPath">Dossier de publication (à confirmer)</label><input class="field" placeholder="Ex. /content ou /data"><button class="primary" onclick="exportData()" data-i="downloadExport">Télécharger l'export de contenu</button></div>
 </section>
